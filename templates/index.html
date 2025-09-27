@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Image Encrypt/Decrypt Tool</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    input, button { padding: 8px; margin: 5px; }
+    .result img { max-width: 400px; margin-top: 20px; display: block; }
+  </style>
+</head>
+<body>
+  <h2>Simple Image Encryption Tool</h2>
+  <form method="post" enctype="multipart/form-data">
+    <label>Upload Image: </label>
+    <input type="file" name="image" required><br>
+    <label>Key: </label>
+    <input type="text" name="key" required><br>
+    <button type="submit" name="action" value="encrypt">Encrypt</button>
+    <button type="submit" name="action" value="decrypt">Decrypt</button>
+  </form>
+
+  {% if result_file %}
+  <div class="result">
+    <h3>Result:</h3>
+    <img src="{{ url_for('static', filename='output/' + result_file) }}">
+    <br>
+    <a href="{{ url_for('download_file', filename=result_file) }}">Download Image</a>
+  </div>
+  {% endif %}
+</body>
+</html>
